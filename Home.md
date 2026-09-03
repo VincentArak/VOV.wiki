@@ -1,0 +1,46 @@
+# VOV Wiki
+
+![VOV emblem](https://raw.githubusercontent.com/VincentArak/VOV/feat/scroll-worldtree/public/vov-emblem-v3.png)
+
+VOV 是一个本地优先的任务管理器：任务是 Quest，项目是 Campaign，组织结构是 Repository，Git 历史则会长成一棵可以阅读和操作的 World Tree。数据默认保存在浏览器 IndexedDB 中；GitHub 数据由浏览器直接读取。
+
+## 当前视觉重构
+
+`feat/scroll-worldtree` 分支已完成一轮中古奇幻 UI 重构：
+
+- 主界面使用深色雕花木框、旧羊皮纸、金属徽记和真实蜡封素材。
+- 所有内部页面共享同一套羊皮纸、墨色、边框、表单与弹窗语言。
+- World Tree 页面是一张完整的 Repository Atlas 卷轴，可拖动；树本身仍可独立缩放和平移。
+- 树干、树枝、树根和树冠的形状继续由真实 Git 拓扑实时生成，图像素材只提供木纹和叶片质感。
+- Open Pull Request 会让对应树枝出现火焰、余烬与发光提示。
+- 全站侧栏都可收起，并可用带动画的宝石图钉固定。
+- Dashboard 的 Progress 是带闪烁、流光、火舌与余烬的魔兽式状态条。
+- 动画遵守 `prefers-reduced-motion`。
+
+## 快速开始
+
+```bash
+npm install
+npm run dev
+```
+
+开发服务器默认位于 `http://localhost:5173`。生产检查：
+
+```bash
+npm run lint
+npm run build
+```
+
+## Wiki 导航
+
+- [[视觉系统与生成素材|Visual-System]]
+- [[动态世界树|Living-World-Tree]]
+- [[交互与响应式布局|Interaction-and-Responsive-Layout]]
+- [[开发与验证|Development-and-Verification]]
+
+## 相关链接
+
+- [代码仓库](https://github.com/VincentArak/VOV)
+- [本轮功能分支](https://github.com/VincentArak/VOV/tree/feat/scroll-worldtree)
+- [创建合并请求](https://github.com/VincentArak/VOV/compare/main...feat/scroll-worldtree)
+
