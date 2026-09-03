@@ -25,9 +25,9 @@ World Tree 不是一张固定树图。它是 Git 仓库拓扑的可视化，树�
 - 树冠簇由当前树干和枝条布局共同生成。
 - 大型仓库会使用层级细节（LOD）；缩小时省略过密标签，放大后恢复。
 
-`world-tree-bark-v3.png` 与 `world-tree-foliage-v3.png` 只通过 SVG pattern 叠加在这些动态 path 上。因此素材提高了质感，但不会把树冻结成背景图，也不会丢失随分支增减而生长/缩小的能力。
+`world-tree-bark-v3.webp` 与 `world-tree-foliage-v3.webp` 只通过 SVG pattern 叠加在这些动态 path 上。因此素材提高了质感，但不会把树冻结成背景图，也不会丢失随分支增减而生长/缩小的能力。
 
-`world-tree-underpainting-v3.png` 仅用于“尚未种下仓库”的空状态。
+`world-tree-underpainting-v3.webp` 仅用于“尚未种下仓库”的空状态。
 
 ## Open PR 火焰
 
@@ -60,4 +60,3 @@ World Tree 页面外壳是一张完整卷轴：
 ## 数据与令牌
 
 仓库数据由浏览器调用 GitHub API 并缓存。访问令牌是可选项，用于提高 API 限额和访问私有仓库；令牌只保存在当前浏览器的本地数据库中，不写入源码或 Wiki。
-

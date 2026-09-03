@@ -1,6 +1,6 @@
 # VOV Wiki
 
-![VOV emblem](https://raw.githubusercontent.com/VincentArak/VOV/feat/scroll-worldtree/public/vov-emblem-v3.png)
+![VOV emblem](https://raw.githubusercontent.com/VincentArak/VOV/main/public/vov-emblem-v3.webp)
 
 VOV 是一个本地优先的任务管理器：任务是 Quest，项目是 Campaign，组织结构是 Repository，Git 历史则会长成一棵可以阅读和操作的 World Tree。数据默认保存在浏览器 IndexedDB 中；GitHub 数据由浏览器直接读取。
 
@@ -16,6 +16,14 @@ VOV 是一个本地优先的任务管理器：任务是 Quest，项目是 Campai
 - 全站侧栏都可收起，并可用带动画的宝石图钉固定。
 - Dashboard 的 Progress 是带闪烁、流光、火舌与余烬的魔兽式状态条。
 - 动画遵守 `prefers-reduced-motion`。
+
+## 性能基线
+
+- 非首页路由按页面拆包，导航悬停或键盘聚焦时预热对应 chunk。
+- 首屏 JavaScript 从 691.20 kB 降至 366.77 kB；gzip 从 210.27 kB 降至 117.96 kB。
+- UI 静态资源从 23.34 MiB 降至 1.80 MiB，并移除外部字体请求。
+- Quest 列表使用延迟搜索与 IndexedDB 批量排序写入。
+- 关系图稳定后停止动画帧；卷轴拖动不再触发整棵 World Tree 重渲染。
 
 ## 快速开始
 
@@ -41,6 +49,4 @@ npm run build
 ## 相关链接
 
 - [代码仓库](https://github.com/VincentArak/VOV)
-- [本轮功能分支](https://github.com/VincentArak/VOV/tree/feat/scroll-worldtree)
-- [创建合并请求](https://github.com/VincentArak/VOV/compare/main...feat/scroll-worldtree)
-
+- [当前主分支](https://github.com/VincentArak/VOV/tree/main)

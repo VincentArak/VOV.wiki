@@ -38,6 +38,17 @@ docker compose up --build
 - `git diff --check`：通过。
 - 凭据扫描：没有提交 GitHub Token；仓库中仅保留密码输入框的示例 placeholder。
 
+## 性能重构结果
+
+| 指标 | 重构前 | 重构后 |
+| --- | ---: | ---: |
+| 首屏 JavaScript | 691.20 kB | 366.77 kB |
+| 首屏 JavaScript（gzip） | 210.27 kB | 117.96 kB |
+| `public/` 静态资源 | 23.34 MiB | 1.80 MiB |
+| Framer Motion 共享 chunk | 121.60 kB | 已移除 |
+
+实现包括路由级 lazy loading、导航意图预取、精确 Zustand selector、稳定的 LiveQuery 空数组、Quest 延迟搜索/批量写入、关系图休眠，以及 World Tree 卷轴的逐帧 DOM transform。
+
 ## 人工验收清单
 
 - 调整浏览器宽高，确认 Dashboard 主框架四边贴合且无白边。
@@ -47,4 +58,3 @@ docker compose up --build
 - 在 World Tree 外壳空白处拖动并双击归位；在树内单独拖动和缩放。
 - 检查 Open PR 枝条火焰和 Dashboard Progress 动效。
 - 打开系统“减少动态效果”，确认装饰动画停止而状态仍可辨识。
-
