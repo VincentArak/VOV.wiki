@@ -24,6 +24,8 @@ Character、Quest Log、Campaigns、Chronicle、World Map、World Tree、Reposit
 
 World Tree 保留专用 Atlas 布局，但使用相同侧栏、字体、颜色和响应式规则。
 
+World Map 使用完整视口地图：侧栏展开、收起或窗口尺寸变化后，`ResizeObserver` 会重新计算 fit-to-view，地图不会通过固定像素裁切来“假装响应式”，四边也不会露出白底。
+
 ## 两层拖动模型
 
 World Tree 有两种不同拖动：
@@ -33,6 +35,8 @@ World Tree 有两种不同拖动：
 
 交互元素通过选择器和 `data-interactive` 明确排除，防止点击枝条、按钮或表单时误拖页面。
 
+World Map 也明确区分两种手势：拖空白海面平移 4000×2500 世界，拖羊皮纸 Quest 卡则改变任务坐标。放手时用大陆的不规则多边形做 point-in-polygon 命中，不用矩形列模拟“大陆”。
+
 ## 可访问性与低动态模式
 
 - 图钉使用 `aria-pressed` 暴露固定状态。
@@ -40,4 +44,3 @@ World Tree 有两种不同拖动：
 - 装饰素材使用空 `alt` 或 `aria-hidden`，避免屏幕阅读器重复播报。
 - 键盘焦点继续使用清晰的旧金色轮廓。
 - 在系统请求减少动态效果时，Progress、PR 火焰、图钉和环境粒子停止循环动画。
-

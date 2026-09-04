@@ -28,13 +28,14 @@ docker compose up --build
 | 动态树 SVG | `src/components/worldtree/GitWorldTree.tsx` 与 `WorldTree*.tsx` |
 | Git 树布局 | `src/worldtree/core/*` |
 | 生成材质 SVG pattern | `src/components/worldtree/TreeDefs.tsx` |
+| Living World Map | `src/pages/MapsPage.tsx`, `src/components/worldmap/*`, `src/worldmap/*` |
 
 ## 验证基线
 
 本轮功能分支提交前执行：
 
-- `npm run build`：通过；Vite 仅报告主 chunk 超过 500 kB 的体积提示。
-- `npm run lint`：通过；仍有少量原有 React Hook / Fast Refresh warning，无 error。
+- `npm run build`：通过；首屏与 World Map 保持独立 chunk。
+- `npm run lint`：通过，无 warning、无 error。
 - `git diff --check`：通过。
 - 凭据扫描：没有提交 GitHub Token；仓库中仅保留密码输入框的示例 placeholder。
 
@@ -44,8 +45,10 @@ docker compose up --build
 | --- | ---: | ---: |
 | 首屏 JavaScript | 691.20 kB | 366.77 kB |
 | 首屏 JavaScript（gzip） | 210.27 kB | 117.96 kB |
-| `public/` 静态资源 | 23.34 MiB | 1.80 MiB |
+| 通用 `public/` UI 资源 | 23.34 MiB | 1.80 MiB |
 | Framer Motion 共享 chunk | 121.60 kB | 已移除 |
+
+Living World Map 另有三张按页面使用的 WebP：四大陆底图、透明 Backlog 漩涡和透明自定义岛屿，共约 2.03 MiB。地图页面自身的延迟加载 JS 为约 31 kB、CSS 为约 23 kB；它们不进入 Character 首页首包。
 
 实现包括路由级 lazy loading、导航意图预取、精确 Zustand selector、稳定的 LiveQuery 空数组、Quest 延迟搜索/批量写入、关系图休眠，以及 World Tree 卷轴的逐帧 DOM transform。
 
@@ -57,4 +60,6 @@ docker compose up --build
 - 选择分支、Commit 和 PR，检查 Selection、Quest Log 与 GitHub 链接。
 - 在 World Tree 外壳空白处拖动并双击归位；在树内单独拖动和缩放。
 - 检查 Open PR 枝条火焰和 Dashboard Progress 动效。
+- 在 World Map 内拖动海面、缩放、使用 minimap 重定位，再把任务依次投放到四块大陆和中央漩涡，刷新后确认状态与坐标保留。
+- 开合全站侧栏并改变视口比例，确认世界地图自动 fit，右侧和底部无白边。
 - 打开系统“减少动态效果”，确认装饰动画停止而状态仍可辨识。
